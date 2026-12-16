@@ -1,0 +1,20 @@
+load(
+    "@bazel_lazarus//tools/lazbuild:rules.bzl",
+    "lazbuild_toolchain",
+)
+
+toolchain_type(
+    name = "toolchain_type",
+)
+
+lazbuild_toolchain(
+    name = "linux_lazbuild",
+    lazbuild_cmd = "lazbuild",
+    default_ws = "gtk2",
+)
+
+toolchain(
+    name = "linux_x86_64",
+    toolchain = ":linux_lazbuild",
+    toolchain_type = "@bazel_lazarus//tools/lazbuild:toolchain_type",
+)
